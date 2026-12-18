@@ -53,11 +53,53 @@ permission checks using the supplied practice dataset.
 
 ## Application Workflow
 
+### Application State Transition
+
 ```mermaid
 graph LR
     A["Open"] -->|Candidate| B["Pending"]
     B -->|Authorized Recruiter| C["Closed"]
+    D["Viewer"] --> E["Read-only Access"]
 ```
+
+### Detailed Workflow
+
+```mermaid
+graph TD
+    A([Start]) --> B["Load practice dataset"]
+    B --> C["Create in-memory working copy"]
+    C --> D["Enter Application ID, Role and New Status"]
+    D --> E{"Valid Application ID?"}
+
+    E -->|No| X["Display error - No changes"]
+    E -->|Yes| F{"Role permission allowed?"}
+
+    F -->|No| X
+    F -->|Yes| G{"Valid status transition?"}
+
+    G -->|No| X
+    G -->|Yes| H["Update application status"]
+
+    H --> I["Display updated table"]
+    I --> J["Display success message"]
+    J --> K([End])
+    X --> K
+```
+
+### Workflow Rules
+
+- Candidate: Open to Pending.
+- Recruiter: Pending to Closed.
+- Recruiter must have an assigned reviewer role.
+- Viewer: Read-only access.
+- Closed applications cannot be reopened.
+- Invalid transitions are rejected.
+- Original input data remains unchanged.
+- Updates are stored temporarily in browser memory.
+
+For detailed documentation, see
+[Workflow Design](docs/workflow.md).
+
 
 ## Role-Based Permissions
 
