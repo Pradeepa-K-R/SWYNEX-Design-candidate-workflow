@@ -1,0 +1,9 @@
+
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Valid candidate submission,Open to Pending,Application updated successfully: open to pending,PASS,screenshots/T01-valid-candidate-submission.png
+T02,Valid recruiter update,Pending to Closed,Application updated successfully: pending to closed,PASS,screenshots/T02-valid-recruiter-update.png
+T03,Missing application ID,Application ID is required.,Application ID is required.,PASS,screenshots/T03-missing-application-id.png
+T04,Viewer permission violation,Permission denied,Permission denied: Viewer has read-only access.,PASS,screenshots/T04-viewer-permission.png
+T05,Invalid state transition,Invalid transition rejected,Invalid status transition for the selected role.,PASS,screenshots/T05-invalid-transition.png
+T06,Application not found,Application not found.,Application not found.,PASS,screenshots/T06-application-not-found.png
+T07,Final table verification,0016 Closed; 0017 Open; 0019 Pending,0016 Closed; 0017 Open; 0019 Pending,PASS,screenshots/T07-final-table-verification.png

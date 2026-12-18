@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Recruitment Portal</h1>
+        <p>Candidate Workflow Management System</p>
+    </header>
+
+    <main>
+        <section class="workflow">
+            <h2>Application Workflow</h2>
+
+            <div class="steps">
+                <div class="step open">Open</div>
+                <span>→</span>
+                <div class="step pending">Pending</div>
+                <span>→</span>
+                <div class="step closed">Closed</div>
+            </div>
+        </section>
+
+        <section class="application-form">
+            <h2>Manage Application</h2>
+
+            <label for="applicationId">Application ID</label>
+            <input type="text" id="applicationId"
+                   placeholder="Enter Application ID">
+
+            <label for="role">Acting Role</label>
+            <select id="role">
+                <option value="candidate">Candidate</option>
+                <option value="recruiter">Recruiter</option>
+                <option value="viewer">Viewer</option>
+            </select>
+
+            <label for="newStatus">New Status</label>
+            <select id="newStatus">
+                <option value="open">Open</option>
+                <option value="pending">Pending</option>
+                <option value="closed">Closed</option>
+            </select>
+
+            <button id="updateBtn">Update Status</button>
+
+            <p id="message" role="status"></p>
+        </section>
+
+        <section class="applications">
+            <h2>Application Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Submitted Date</th>
+                        <th>Reviewer Role</th>
+                    </tr>
+                </thead>
+                <tbody id="applicationTable"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>SWYNEX Internship | Task 1 | Simulated Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
