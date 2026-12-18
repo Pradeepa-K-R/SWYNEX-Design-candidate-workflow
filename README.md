@@ -54,9 +54,9 @@ permission checks using the supplied practice dataset.
 ## Application Workflow
 
 ```mermaid
-flowchart LR
-    A[Open] -->|Candidate| B[Pending]
-    B -->|Authorized Recruiter| C[Closed]
+graph LR
+    A["Open"] -->|Candidate| B["Pending"]
+    B -->|Authorized Recruiter| C["Closed"]
 ```
 
 ## Role-Based Permissions
