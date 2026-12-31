@@ -1,4 +1,8 @@
 
+
+**Live demo:** [Open Candidate Workflow](https://pradeepa-kr-project-demos.movingtarragon128.chatgpt.site/candidate-workflow/index.html)
+
+Demo uses the supplied simulated 24-record dataset; changes reset on reload.
 # Recruitment Portal – Candidate Workflow Management
 
 ## Project Overview
